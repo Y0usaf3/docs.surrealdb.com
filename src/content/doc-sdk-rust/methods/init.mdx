@@ -21,7 +21,7 @@ use std::sync::LazyLock;
 use surrealdb::engine::remote::ws::{Client, Ws};
 use surrealdb::Surreal;
 
-static DB: LazyLock<Surreal<Client>> = LazyLock::new(Surreal::init);
+static DB: LazyLock<Surreal<Client>> = LazyLock::new(|| Surreal::init);
 
 #[tokio::main]
 async fn main() -> surrealdb::Result<()> {
@@ -39,7 +39,7 @@ use std::sync::LazyLock;
 use surrealdb::engine::any::Any;
 use surrealdb::Surreal;
 
-static DB: LazyLock<Surreal<Any>> = LazyLock::new(Surreal::init);
+static DB: LazyLock<Surreal<Any>> = LazyLock::new(|| Surreal::init);
 
 #[tokio::main]
 async fn main() -> surrealdb::Result<()> {
